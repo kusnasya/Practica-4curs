@@ -1,0 +1,27 @@
+services:
+  pizza-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pizza-counter
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./samples:/app/samples
+      - roboflow-cache:/root/.cache/roboflow
+    environment:
+      - ROBOFLOW_API_KEY=${ROBOFLOW_API_KEY}
+      - ROBOFLOW_MODEL_ID=${ROBOFLOW_MODEL_ID}
+      - STREAMLIT_SERVER_MAX_UPLOAD_SIZE=500
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
+volumes:
+  roboflow-cache:
